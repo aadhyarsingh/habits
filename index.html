@@ -219,12 +219,14 @@ details summary{cursor:pointer;font-weight:700;min-height:30px}
 
 <style>
 /* ===== Disciplined theme: monochrome, grid, sharp ===== */
-@font-face{font-family:BC;src:url(bc700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:BC;src:url(bc600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Plex;src:url(plex400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(plex500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Plex;src:url(plex600.woff2) format("woff2");font-weight:600 800;font-display:swap}
+body,button,input,select,textarea{font-family:Plex,-apple-system,system-ui,sans-serif}
 :root{--bg:light-dark(#f4f4f2,#0b0b0b);--card:light-dark(#ffffff,#141414);--glass:light-dark(rgba(244,244,242,.94),rgba(11,11,11,.94));--ink:light-dark(#0b0b0b,#f4f4f2);--mute:light-dark(#71716d,#8a8a86);--line:light-dark(#d9d9d4,#2a2a2a);--soft:light-dark(#ececE8,#1d1d1d);--acc:var(--ink);--ok:var(--ink)}
-h1,h2,h3,.big,.tt,.ring b,.stat3 b,.wstrip b,.cal button,.mnav h2,header h1,.drawer h2,.quote p,.hero h2{font-family:BC,"Arial Narrow",-apple-system,sans-serif;font-weight:700;letter-spacing:.005em}
+h1,h2,h3,.big,.tt,.ring b,.stat3 b,.wstrip b,.cal button,.mnav h2,header h1,.drawer h2,.quote p,.hero h2{font-family:Plex,-apple-system,sans-serif;font-weight:600;letter-spacing:-.01em}
 header{border-bottom:1px solid var(--ink)}
-header h1{font-size:26px;text-transform:uppercase;letter-spacing:.04em}
+header h1{font-size:22px;}
 .card{border-radius:4px;box-shadow:none;border:1px solid var(--line)}
 .btn{border-radius:3px;font-weight:700}
 .btn.pri{background:var(--ink);color:var(--bg)}
@@ -237,21 +239,21 @@ input[type=text],input[type=number],input[type=date],input[type=time],select,tex
 .tog span{border-radius:3px}.tog span::after{border-radius:2px}
 .tog input:checked+span{background:var(--ink)}
 .tog input:checked+span::after{background:var(--bg)}
-.sec{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sec{font-size:13px;font-weight:600;color:var(--mute);margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .hero{background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:4px;box-shadow:none;padding:18px}
-.hero .d{color:var(--mute);text-transform:uppercase;font-size:11px;letter-spacing:.12em}
+.hero .d{color:var(--mute);font-size:13px}
 .hero .sub{color:var(--mute)}
-.hero h2{font-size:44px;line-height:.92;margin:8px 0 6px;text-transform:uppercase}
+.hero h2{font-size:32px;line-height:1.05;margin:8px 0 6px;}
 .ring .rb{stroke:var(--line)}
 .ring .rf{stroke:var(--ink);stroke-linecap:butt}
 .ring b{font-size:28px;color:var(--ink)}
 .next{background:transparent;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;color:var(--ink);font-size:14px}
-.next::before{content:"NEXT";font-size:11px;letter-spacing:.12em;color:var(--mute);margin-right:4px}
+.next::before{content:"Next";font-size:11px;color:var(--mute);margin-right:4px}
 .wstrip{gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .wstrip div{color:var(--mute);border-radius:0;border-left:1px solid var(--line);padding:8px 0}
 .wstrip div:first-child{border-left:0}
 .wstrip div.t{background:var(--ink);color:var(--bg)}
-.wstrip b{color:inherit;font-size:22px}
+.wstrip b{color:inherit;font-size:17px}
 .wstrip i{border-radius:0;background:var(--line);width:60%}
 .wstrip i span{background:currentColor}
 .unlock{background:var(--ink);color:var(--bg);box-shadow:none;border-radius:4px}
@@ -261,7 +263,7 @@ input[type=text],input[type=number],input[type=date],input[type=time],select,tex
 .item .av{display:none}
 .item.done{background:var(--card);border-left-color:var(--line)}
 .item.done .nm{color:var(--mute)}
-.item .nm{font-family:BC,"Arial Narrow",sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.item .nm{font-family:Plex,-apple-system,sans-serif;font-size:18px;font-weight:600;letter-spacing:.02em}
 .item .meta{font-variant-numeric:tabular-nums}
 .play{background:var(--card);border:1px solid var(--ink);color:var(--ink)}
 .play.run{background:var(--ink)!important;color:var(--bg)!important}
@@ -273,19 +275,19 @@ input[type=text],input[type=number],input[type=date],input[type=time],select,tex
 .pbar span{background:var(--ink)!important}
 .fab{border-radius:4px;background:var(--ink);color:var(--bg);box-shadow:none;width:56px;height:56px}
 nav.tabs{border-top:1px solid var(--ink)}
-nav.tabs button{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+nav.tabs button{font-size:12px;letter-spacing:.1em}
 nav.tabs .on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
 .drawer{border-right:1px solid var(--ink);box-shadow:none}
-.drawer h2{font-size:34px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line);margin-bottom:8px}
-.drawer button{text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.drawer h2{font-size:26px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.drawer button{font-size:15px}
 .drawer button.on{background:var(--ink);color:var(--bg)}
-.big{font-size:clamp(76px,26vw,128px)}
+.big{font-size:clamp(60px,20vw,96px);font-weight:500}
 .srow .n i{background:var(--ink)!important;border-radius:0}
 #fSw,label.f:has(+ #fSw){display:none}
 .cal button[style*=rgba]{background:color-mix(in srgb,var(--ink) 14%,transparent)!important}
 .tcard{border-left:4px solid var(--ink)}
-.tcard .tn{font-family:BC,"Arial Narrow",sans-serif;font-size:22px;text-transform:uppercase}
-.tcard .tt{font-size:64px;line-height:1}
+.tcard .tn{font-family:Plex,-apple-system,sans-serif;font-size:18px;font-weight:600;}
+.tcard .tt{font-size:50px;font-variant-numeric:tabular-nums;line-height:1}
 .tcard .tl{color:var(--mute)}
 .tcard .tl.bonus{color:var(--ink)}
 .tring .rb{stroke:var(--line)}
@@ -294,7 +296,7 @@ nav.tabs .on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
 .stat3{gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .stat3 div{background:transparent;border-left:1px solid var(--line);border-radius:0}
 .stat3 div:first-child{border-left:0}
-.stat3 b{font-size:30px}
+.stat3 b{font-size:24px}
 .up{color:var(--ink)}.down{color:var(--ink);text-decoration:underline}
 .chart polyline{stroke:var(--ink)}
 .cal button{font-size:18px}
@@ -303,9 +305,9 @@ nav.tabs .on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
 .bgs button.on{border-color:var(--ink)}
 .sheet{border-radius:6px 6px 0 0;border-top:1px solid var(--ink)}
 .quote{background:#0b0b0b}
-.quote p{font-size:clamp(40px,12vw,68px);line-height:1;text-transform:uppercase}
-.quote .ql{opacity:1;color:#8a8a86;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #2a2a2a;padding-bottom:12px}
-.quote .tap{text-align:left;left:30px;opacity:.5;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.quote p{font-size:clamp(30px,9vw,48px);line-height:1.15;font-weight:500;}
+.quote .ql{opacity:1;color:#8a8a86;font-size:11px;border-bottom:1px solid #2a2a2a;padding-bottom:12px}
+.quote .tap{text-align:left;left:30px;opacity:.5;font-size:12px;}
 </style>
 <script>
 {
