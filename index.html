@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Habits">
-<meta name="theme-color" content="#3b1f4a">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -79,6 +79,7 @@ label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14
 .pbar span{display:block;height:100%;background:var(--c,var(--acc));border-radius:3px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 76px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:12;font-size:15px;max-width:90vw}
 </style>
+
 </head>
 <body>
 <div id="bgl"></div>
@@ -164,7 +165,7 @@ label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14
 <div class="quote" id="quote" hidden role="dialog" aria-label="Quote of the day">
  <div class="ql" id="qdate"></div>
  <p id="qtext"></p>
- <div class="tap">Tap anywhere to start your day</div>
+ <div class="tap">Tap to begin</div>
 </div>
 <div class="toast" id="toast" hidden></div>
 
@@ -216,6 +217,96 @@ label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14
 details summary{cursor:pointer;font-weight:700;min-height:30px}
 </style>
 
+<style>
+/* ===== Disciplined theme: monochrome, grid, sharp ===== */
+@font-face{font-family:BC;src:url(bc700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:BC;src:url(bc600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:light-dark(#f4f4f2,#0b0b0b);--card:light-dark(#ffffff,#141414);--glass:light-dark(rgba(244,244,242,.94),rgba(11,11,11,.94));--ink:light-dark(#0b0b0b,#f4f4f2);--mute:light-dark(#71716d,#8a8a86);--line:light-dark(#d9d9d4,#2a2a2a);--soft:light-dark(#ececE8,#1d1d1d);--acc:var(--ink);--ok:var(--ink)}
+h1,h2,h3,.big,.tt,.ring b,.stat3 b,.wstrip b,.cal button,.mnav h2,header h1,.drawer h2,.quote p,.hero h2{font-family:BC,"Arial Narrow",-apple-system,sans-serif;font-weight:700;letter-spacing:.005em}
+header{border-bottom:1px solid var(--ink)}
+header h1{font-size:26px;text-transform:uppercase;letter-spacing:.04em}
+.card{border-radius:4px;box-shadow:none;border:1px solid var(--line)}
+.btn{border-radius:3px;font-weight:700}
+.btn.pri{background:var(--ink);color:var(--bg)}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{border-radius:3px;background:var(--card)}
+.seg,.seg button,.days button,.edit,.play,.chip,.stat3 div,.cal button,.bgs button,.sw button,.toast,.drawer button{border-radius:3px}
+.seg{border:1px solid var(--line);background:var(--card)}
+.seg button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.days button{border:1px solid var(--line);background:var(--card)}
+.days button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tog span{border-radius:3px}.tog span::after{border-radius:2px}
+.tog input:checked+span{background:var(--ink)}
+.tog input:checked+span::after{background:var(--bg)}
+.sec{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.hero{background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:4px;box-shadow:none;padding:18px}
+.hero .d{color:var(--mute);text-transform:uppercase;font-size:11px;letter-spacing:.12em}
+.hero .sub{color:var(--mute)}
+.hero h2{font-size:44px;line-height:.92;margin:8px 0 6px;text-transform:uppercase}
+.ring .rb{stroke:var(--line)}
+.ring .rf{stroke:var(--ink);stroke-linecap:butt}
+.ring b{font-size:28px;color:var(--ink)}
+.next{background:transparent;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;color:var(--ink);font-size:14px}
+.next::before{content:"NEXT";font-size:11px;letter-spacing:.12em;color:var(--mute);margin-right:4px}
+.wstrip{gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.wstrip div{color:var(--mute);border-radius:0;border-left:1px solid var(--line);padding:8px 0}
+.wstrip div:first-child{border-left:0}
+.wstrip div.t{background:var(--ink);color:var(--bg)}
+.wstrip b{color:inherit;font-size:22px}
+.wstrip i{border-radius:0;background:var(--line);width:60%}
+.wstrip i span{background:currentColor}
+.unlock{background:var(--ink);color:var(--bg);box-shadow:none;border-radius:4px}
+.unlock a{border-radius:3px;background:var(--bg);color:var(--ink)}
+.locked{border-radius:4px;border:1px solid var(--line);background:transparent;text-align:left;color:var(--mute);font-size:13px;letter-spacing:.02em}
+.item{grid-template-columns:minmax(0,1fr) auto auto;border-left:4px solid var(--ink);padding:14px}
+.item .av{display:none}
+.item.done{background:var(--card);border-left-color:var(--line)}
+.item.done .nm{color:var(--mute)}
+.item .nm{font-family:BC,"Arial Narrow",sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.item .meta{font-variant-numeric:tabular-nums}
+.play{background:var(--card);border:1px solid var(--ink);color:var(--ink)}
+.play.run{background:var(--ink)!important;color:var(--bg)!important}
+.play{color:var(--ink)!important}
+.item.done{opacity:1}
+.ring .rf{stroke:var(--ink)!important}
+.pbar{background:var(--line)}
+.pbar,.pbar span{border-radius:0}
+.pbar span{background:var(--ink)!important}
+.fab{border-radius:4px;background:var(--ink);color:var(--bg);box-shadow:none;width:56px;height:56px}
+nav.tabs{border-top:1px solid var(--ink)}
+nav.tabs button{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+nav.tabs .on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+.drawer{border-right:1px solid var(--ink);box-shadow:none}
+.drawer h2{font-size:34px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line);margin-bottom:8px}
+.drawer button{text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.drawer button.on{background:var(--ink);color:var(--bg)}
+.big{font-size:clamp(76px,26vw,128px)}
+.srow .n i{background:var(--ink)!important;border-radius:0}
+#fSw,label.f:has(+ #fSw){display:none}
+.cal button[style*=rgba]{background:color-mix(in srgb,var(--ink) 14%,transparent)!important}
+.tcard{border-left:4px solid var(--ink)}
+.tcard .tn{font-family:BC,"Arial Narrow",sans-serif;font-size:22px;text-transform:uppercase}
+.tcard .tt{font-size:64px;line-height:1}
+.tcard .tl{color:var(--mute)}
+.tcard .tl.bonus{color:var(--ink)}
+.tring .rb{stroke:var(--line)}
+.tring .rf{stroke:var(--ink)!important;stroke-linecap:butt}
+.tring circle{stroke-width:5}
+.stat3{gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.stat3 div{background:transparent;border-left:1px solid var(--line);border-radius:0}
+.stat3 div:first-child{border-left:0}
+.stat3 b{font-size:30px}
+.up{color:var(--ink)}.down{color:var(--ink);text-decoration:underline}
+.chart polyline{stroke:var(--ink)}
+.cal button{font-size:18px}
+.cal button.today{outline:1px solid var(--ink)}
+.cal button i{background:var(--ink)}
+.bgs button.on{border-color:var(--ink)}
+.sheet{border-radius:6px 6px 0 0;border-top:1px solid var(--ink)}
+.quote{background:#0b0b0b}
+.quote p{font-size:clamp(40px,12vw,68px);line-height:1;text-transform:uppercase}
+.quote .ql{opacity:1;color:#8a8a86;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #2a2a2a;padding-bottom:12px}
+.quote .tap{text-align:left;left:30px;opacity:.5;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+</style>
 <script>
 {
 const QUOTES=["You have to be willing to be uncomfortable to become who you want to be.","Hard work beats talent when talent doesn't work hard.","The only person you are destined to become is the person you decide to be.","Discipline is choosing between what you want now and what you want most.","If you are tired of starting over, stop giving up.","Do not wait for the perfect moment. Take the moment and make it perfect.","A lion doesn't concern himself with the opinion of sheep.","Your only limit is your mind.","Do it tired. Do it scared. Do it anyway.","Great things never come from comfort zones.","You owe it to yourself to become everything you've ever dreamed of being.","One day or day one. You decide.","Never talk yourself out of something you know you're capable of.","You are much stronger than your excuses.","Growth is quiet, slow, and messy—until suddenly it's undeniable.","You don't find willpower—you create it by pushing past the point where you want to quit.","Be stronger than your strongest excuse.","It always seems impossible until it's done.","Don't limit your challenges. Challenge your limits.","The difference between who you are and who you want to be is what you do.","Fall seven times, stand up eight.","Keep your face always toward the sunshine—and shadows will fall behind you.","Your vibe attracts your tribe, and your mindset shapes your future.","Difficult roads often lead to beautiful destinations.","Every day may not be good, but there is something good in every day.","A positive mind finds a way it can be done; a negative mind looks for all the ways it can't be done.","Be proud of how hard you are trying.","A journey of a thousand miles begins with a single step.","Success is the sum of small efforts, repeated day in and day out.","Don't despise the days of small beginnings.","It doesn't matter how slowly you go as long as you do not stop.","One percent better every day adds up to a completely different life.","Every step forward, no matter how small, is a step away from where you used to be.","Motivation gets you started. Habit keeps you going.","Do it on the days you don't feel like it. Those are the days that actually build you.","Amateurs sit and wait for inspiration; the rest of us just get up and go to work.","Don't negotiate with yourself on a bad day. Just follow the plan.","Consistency isn't glamorous. It's doing the boring work when no one is clapping.","Your feelings are temporary. Your discipline is what remains.","Work hard in silence, let success make the noise."];
@@ -328,22 +419,22 @@ R.today=function(){
  const now=new Date(),hr=now.getHours();
  const pct=tot?Math.round(done/tot*100):0,nm=now.getHours()*60+now.getMinutes();
  const nxt=items.find(it=>!ent(t,it.id).done&&(!it.end||toMin(it.end)>nm));
- let h='<div class="hero"><div class="top"><div><div class="d">'+esc(now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+(S.settings.holiday?' · Holiday mode':'')+'</div><h2>'+(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+'</h2><div class="sub">'+(!tot?'Nothing scheduled today':done===tot?'All done. Proud of you.':done+' of '+tot+' done · keep going')+'</div></div>';
+ let h='<div class="hero"><div class="top"><div><div class="d">'+esc(now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+(S.settings.holiday?' · Holiday mode':'')+'</div><h2>'+(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+'</h2><div class="sub">'+(!tot?'Nothing scheduled today':done===tot?'All done.':done+' of '+tot+' done')+'</div></div>';
  h+='<div class="ring" aria-label="'+pct+'% done"><svg viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="42"/><circle class="rf" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="'+(263.9*(1-pct/100)).toFixed(1)+'"/></svg><b>'+pct+'%</b></div></div>';
- if(nxt)h+='<div class="next">⏭ Next up: <b>'+esc(nxt.name)+'</b>'+(nxt.start?' at '+fmtT(nxt.start):'')+'</div>';
+ if(nxt)h+='<div class="next"><b>'+esc(nxt.name)+'</b>'+(nxt.start?' at '+fmtT(nxt.start):'')+'</div>';
  h+='<div class="wstrip">'+[6,5,4,3,2,1,0].map(k=>{const d=addD(t,-k),its=itemsFor(d),r=its.length?its.filter(x=>ent(d,x.id).done).length/its.length*100:0;return'<div class="'+(k?'':'t')+'">'+DN[wd(d)]+'<b>'+pd(d).getDate()+'</b><i><span style="width:'+r+'%"></span></i></div>'}).join('')+'</div></div>';
  const lockDay=S.settings.lockDays.includes(wd(t)),url='shortcuts://run-shortcut?name='+encodeURIComponent('Unlock apps')+'&input=text&text='+t;
  if(!lockDay)h+='<div class="unlock"><div><b>Free day.</b> No app lock today.</div><a href="'+url+'">Unlock apps</a></div>';
  else if(!tot)h+='<div class="unlock"><div><b>Nothing scheduled today.</b> Your apps are free.</div><a href="'+url+'">Unlock apps</a></div>';
- else if(done===tot)h+='<div class="unlock"><div><b>Everything done.</b> You earned it.</div><a href="'+url+'">Unlock apps</a></div>';
- else h+='<div class="locked">🔒 Apps unlock when every activity is switched to done · '+(tot-done)+' left</div>';
+ else if(done===tot)h+='<div class="unlock"><div><b>All done.</b> Apps are open.</div><a href="'+url+'">Unlock apps</a></div>';
+ else h+='<div class="locked">Apps locked — '+(tot-done)+' left to finish</div>';
  if(!tot&&!S.acts.length&&!S.tasks.length)h+='<div class="card empty"><h3>Plan your week</h3><div class="mute">Open the menu → Schedule to add activities with days and times.</div><div style="margin-top:14px"><button class="btn pri" data-a="addAct">Add first activity</button></div></div>';
  else if(!tot)h+='<div class="card empty"><h3>Nothing on today</h3><div class="mute">Enjoy it, or add a one-time task.</div></div>';
  h+=items.map(it=>{
   const e=ent(t,it.id),st=it.kind==='act'?actStats(it.ref):null;
   let meta=[];
   if(it.start)meta.push(fmtT(it.start)+(it.end?' – '+fmtT(it.end):''));
-  if(st)meta.push(st.cur?'🔥 <b>'+st.cur+'</b> streak':'No streak yet');else meta.push('One-time');
+  if(st)meta.push(st.cur?'Streak <b>'+st.cur+'</b>':'Streak 0');else meta.push('One-time');
   let pr='';
   if(it.mode!=='none'){
    const pct=it.mode==='timer'&&it.goal?'':'';
@@ -407,7 +498,7 @@ function chartSvg(vals){
 function chg(a,b,u){if(b==null||a==null)return'—';const d=a-b,p=b?d/b*100:0;const c=d>0?'up':d<0?'down':'';return'<span class="'+c+'">'+(d>0?'+':'')+(+d.toFixed(2))+' '+esc(u)+' ('+(p>0?'+':'')+p.toFixed(1)+'%)</span>'}
 R.stats=function(){
  let h='<div class="sec" style="margin-top:4px">Activities</div>';
- h+=S.acts.length?S.acts.map(a=>{const s=actStats(a);return'<div class="card" style="--c:'+esc(a.color)+'"><div class="row"><span style="width:12px;height:12px;border-radius:50%;background:var(--c)"></span><b class="grow">'+esc(a.name)+'</b><span class="mute">'+a.days.length+'×/week</span></div><div class="stat3"><div><b>'+s.cur+'</b>Streak</div><div><b>'+s.best+'</b>Best</div><div><b>'+s.rate+'%</b>Last 30 days</div></div>'+(a.mode!=='none'?'<div class="mute" style="margin-top:8px">Time this week: <b style="color:var(--ink)">'+fmtDur(s.wk)+'</b></div>':'')+'</div>'}).join(''):'<div class="card mute">Add activities in Schedule to see stats.</div>';
+ h+=S.acts.length?S.acts.map(a=>{const s=actStats(a);return'<div class="card" style="--c:'+esc(a.color)+'"><div class="row"><span style="width:10px;height:10px;background:var(--ink)"></span><b class="grow">'+esc(a.name)+'</b><span class="mute">'+a.days.length+'×/week</span></div><div class="stat3"><div><b>'+s.cur+'</b>Streak</div><div><b>'+s.best+'</b>Best</div><div><b>'+s.rate+'%</b>Last 30 days</div></div>'+(a.mode!=='none'?'<div class="mute" style="margin-top:8px">Time this week: <b style="color:var(--ink)">'+fmtDur(s.wk)+'</b></div>':'')+'</div>'}).join(''):'<div class="card mute">Add activities in Schedule to see stats.</div>';
  h+='<div class="sec">Weekly check-ins</div>';
  h+=S.checks.length?S.checks.map(c=>{
   const lgc=S.checkLog[c.id]||{},ks=Object.keys(lgc).sort(),vals=ks.map(k=>+lgc[k]);
@@ -434,8 +525,8 @@ function tick(){
  document.querySelectorAll('[data-tk]').forEach(el=>{
   const d=el.dataset.d,id=el.dataset.id,m=el.dataset.m,g=+el.dataset.g,s=secsNow(d,id),run=!!S.run[rk(d,id)];
   if(el.dataset.tk==='big')el.textContent=m==='timer'?(s<=g?fmtClock(g-s):'+'+fmtClock(s-g)):fmtClock(s);
-  else el.textContent=m==='timer'&&g?(run?fmtClock(s):fmtDur(s))+' / '+fmtDur(g)+(s>g?' · +'+fmtDur(s-g)+' bonus 🔥':''):(run?fmtClock(s):s?fmtDur(s)+' today':'Not started');
-  if(m==='timer'&&run&&g&&s>=g&&s-g<3&&!beeped[rk(d,id)]){beeped[rk(d,id)]=1;beep();toast('Time’s up! Keep going for bonus time.')}
+  else el.textContent=m==='timer'&&g?(run?fmtClock(s):fmtDur(s))+' / '+fmtDur(g)+(s>g?' · +'+fmtDur(s-g)+' bonus':''):(run?fmtClock(s):s?fmtDur(s)+' today':'Not started');
+  if(m==='timer'&&run&&g&&s>=g&&s-g<3&&!beeped[rk(d,id)]){beeped[rk(d,id)]=1;beep();toast('Time’s up. Keep going for bonus time.')}
  });
  document.querySelectorAll('[data-tl]').forEach(el=>{const s=secsNow(el.dataset.d,el.dataset.id),g=+el.dataset.g,m=el.dataset.m;
   if(m==='timer'){el.textContent=s<=g?'left of '+fmtDur(g)+' · done '+fmtDur(s):'bonus time · total '+fmtDur(s);el.classList.toggle('bonus',s>g)}else el.textContent=s?'tracked today':'tap play to start'});
