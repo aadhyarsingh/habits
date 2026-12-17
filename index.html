@@ -672,7 +672,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(today(
 setInterval(()=>{if(today()!==lastDay){lastDay=today();render();showQuote(false)}},30000);
 
 applyLook();render();showQuote(false);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }
 </script>
